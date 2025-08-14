@@ -36,12 +36,12 @@ export class AuthController {
 
   @ApiTags('auth')
   @Post('signup')
-  @ApiOkResponse({ type: SignupResponsePayload })
+  @ApiOkResponse({ type: SigninResponsePayload })
   @ApiConflictResponse()
   async signUp(
     @Body() body: CreateAccountDTO,
     @Req() req: Request,
-  ): Promise<SignupResponsePayload> {
+  ): Promise<SigninResponsePayload> {
     return await this.command.execute(
       new CreateAccountCommand(authUtils.getOriginHeader(req), body),
     );

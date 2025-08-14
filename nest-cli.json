@@ -25,6 +25,15 @@
         "tsConfigPath": "libs/auth-service/tsconfig.lib.json"
       }
     },
+    "legal-service": {
+      "type": "library",
+      "root": "libs/legal-service",
+      "entryFile": "index",
+      "sourceRoot": "libs/legal-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/legal-service/tsconfig.lib.json"
+      }
+    },
     "notification-service": {
       "type": "library",
       "root": "libs/notification-service",

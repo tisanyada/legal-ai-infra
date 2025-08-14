@@ -9,6 +9,7 @@ import { CacheModule } from '@nestjs/cache-manager';
 import { HealthModule } from './health/health.module';
 import { AuthServiceModule } from 'libs/auth-service/src';
 import { MiddlewareConsumer, Module } from '@nestjs/common';
+import { LegalServiceModule } from '@app/legal-service/src';
 import { CommonModule } from 'libs/common/src/common.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AccountServiceModule } from 'libs/account-service/src';
@@ -23,6 +24,7 @@ import { SuccessResponseMiddleware } from 'libs/common/src/middlewares/success.m
     HealthModule,
     CommonModule,
     AuthServiceModule,
+    LegalServiceModule,
     AccountServiceModule,
     TypeOrmModule.forRoot(DatabaseSource),
     CacheModule.register({ isGlobal: true }),
@@ -47,8 +49,8 @@ import { SuccessResponseMiddleware } from 'libs/common/src/middlewares/success.m
         module: AuthServiceModule,
       },
       {
-        path: 'v1/account',
-        module: AccountServiceModule,
+        path: 'v1/legal',
+        module: LegalServiceModule,
       },
     ]),
   ],
