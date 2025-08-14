@@ -23,7 +23,7 @@ export class AuthService {
     private readonly userRepository: Repository<Account>,
   ) {
     this.geminiAI = new GoogleGenAI({
-      apiKey: 'AIzaSyCJ_PocQ0hjhUzIktfDTok4AV-OUybXdY8',
+      apiKey: this.configService.get<string>('GEMINI_API_KEY'),
     });
   }
 
